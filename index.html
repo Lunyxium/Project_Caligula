@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathias Bäumli - Developer</title>
+
+    <!-- SEO & Social Media -->
+    <meta name="description" content="Portfolio und Projekte von Mathias Bäumli – Webentwickler aus Zürich mit Fokus auf moderne Frontend-Technologien.">
+    <meta property="og:title" content="Mathias Bäumli – Entwickler Portfolio">
+    <meta property="og:description" content="Entdecke die Projekte, das Blog und den Werdegang von Mathias Bäumli – Entwickler aus der Schweiz.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="img/matt.jpg">
+    <meta property="og:url" content="https://baeumli.dev/">
+
+    <!-- Assets -->
+    <link rel="stylesheet" href="css/central.css">
+    <link rel="icon" href="img/favicon.ico" type="image/x-icon">
+</head>
+
+<body>
+
+<!-- 1. Mobile Navigation -->
+<input type="checkbox" id="burger-toggle" class="burger-toggle" />
+<label for="burger-toggle" class="burger-label" aria-label="Menü öffnen">
+    <span></span>
+    <span></span>
+    <span></span>
+</label>
+<div class="mobile-menu">
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">Über mich</a></li>
+        <li><a href="#contact">Kontakt</a></li>
+        <li><a href="#links">Links</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="projects.html">Projekte</a></li>
+    </ul>
+</div>
+
+<!-- 2. Desktop Navigation -->
+<header>
+    <nav class="main-nav">
+        <div class="nav-left">
+            <a href="#" class="animated-nav-btn btn-home" id="home-link">
+                <span class="btn-circle" aria-hidden="true">
+                    <span class="btn-icon btn-arrow"></span>
+                </span>
+                <span class="btn-text">Home</span>
+            </a>
+
+            <ul class="nav-menu nav-links desktop-menu">
+                <li>
+                    <a href="#about" class="animated-nav-btn btn-nav">
+                        <span class="btn-circle" aria-hidden="true">
+                            <span class="btn-icon btn-arrow"></span>
+                        </span>
+                        <span class="btn-text">Über mich</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#contact" class="animated-nav-btn btn-nav">
+                        <span class="btn-circle" aria-hidden="true">
+                            <span class="btn-icon btn-arrow"></span>
+                        </span>
+                        <span class="btn-text">Kontakt</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#links" class="animated-nav-btn btn-nav">
+                        <span class="btn-circle" aria-hidden="true">
+                            <span class="btn-icon btn-arrow"></span>
+                        </span>
+                        <span class="btn-text">Links</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="nav-right desktop-menu">
+            <ul class="nav-menu nav-pages">
+                <li>
+                    <a href="blog.html" class="animated-nav-btn btn-disabled">
+                        <span class="btn-circle" aria-hidden="true">
+                            <span class="btn-icon btn-arrow"></span>
+                        </span>
+                        <span class="btn-text">Blog</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="projects.html" class="animated-nav-btn btn-disabled">
+                        <span class="btn-circle" aria-hidden="true">
+                            <span class="btn-icon btn-arrow"></span>
+                        </span>
+                        <span class="btn-text">Projekte</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+</header>
+
+<!-- 3. Banner -->
+<section id="banner" class="image-banner-full">
+    <img id="theme-banner" src="img/baeumli_banner_dark.svg" alt="baeumli.dev Banner">
+</section>
+
+<!-- 4. Main Content -->
+<main>
+    <div class="container">
+
+        <!-- About Section -->
+        <section id="about" class="container">
+            <h2>About</h2>
+
+            <div class="about-box" id="about-intro">
+                <div data-import="/content/aboutContent.html"></div>
+            </div>
+
+            <div class="about-box" id="current">
+                <div data-import="/content/currentContent.html"></div>
+            </div>
+
+            <div class="about-box" id="future">
+                <div data-import="/content/futureContent.html"></div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="container">
+            <h2>Contact</h2>
+            <form id="kontakt-form" class="contact-form">
+                <div id="form-fields">
+                    <input type="hidden" name="_subject" value="New message from your website">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_next" value="danke.html">
+
+                    <div class="name-row">
+                        <div class="input-group">
+                            <label for="vorname">Vorname</label>
+                            <input type="text" id="vorname" name="vorname" placeholder="Max" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="nachname">Nachname</label>
+                            <input type="text" id="nachname" name="nachname" placeholder="Mustermann" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="firma">Firma</label>
+                        <input type="text" id="firma" name="firma" placeholder="Musterfirma GmbH" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="email">E-Mail</label>
+                        <input type="email" id="email" name="email" placeholder="max.mustermann@example.com" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="nachricht">Nachricht</label>
+                        <textarea id="nachricht" name="nachricht" maxlength="1500" rows="6" placeholder="Ihre Nachricht an mich..." required></textarea>
+                        <div class="char-counter">
+                            <span id="char-count">0</span>/1500
+                            <div class="char-progress"></div>
+                        </div>
+                    </div>
+
+                    <button type="submit">Nachricht senden</button>
+                </div>
+            </form>
+
+            <div id="form-feedback" style="display:none;">
+                <p>Ihre Nachricht wurde erfolgreich versendet. Herzlichen Dank!</p>
+            </div>
+        </section>
+
+        <!-- Links Section -->
+        <section id="links" class="container">
+            <h2>Links</h2>
+            <div class="about-box">
+                <div class="footer-links">
+                    <a href="https://github.com/Lunyxium" target="_blank" rel="noopener">
+                        <img src="img/github_icon.svg" alt="GitHub" />
+                        <span class="label">GitHub</span>
+                        <span class="tooltip">GitHub</span>
+                    </a>
+                    <a href="https://mastodon.social/@mattwooden" target="_blank" rel="noopener">
+                        <img src="img/mastodon_icon.svg" alt="Mastodon" />
+                        <span class="label">Mastodon</span>
+                        <span class="tooltip">Mastodon</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/mbaeumli/" target="_blank" rel="noopener">
+                        <img src="img/linkedin_icon.svg" alt="LinkedIn" />
+                        <span class="label">LinkedIn</span>
+                        <span class="tooltip">LinkedIn</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<!-- 5. Impressum -->
+<div class="impressum-section">
+    <div class="impressum-container">
+        <div class="impressum-box">
+            <h2 class="impressum-headline">Impressum</h2>
+            <div class="impressum-content">
+                <div class="impressum-left">
+                    <div id="map" style="width:100%;max-width:400px;height:370px;"></div>
+                </div>
+                <div class="impressum-right">
+                    <div class="impressum-accordion">
+                        <div class="impressum-item">
+                            <div class="impressum-header">
+                                <h3>Kontakt & Verantwortlicher</h3>
+                                <span class="impressum-icon">⌄</span>
+                            </div>
+                            <div class="impressum-content-text">
+                                <p>
+                                    <strong>Mathias Bäumli</strong><br>
+                                    Musterstrasse 12<br>
+                                    8000 Zürich<br>
+                                    Schweiz
+                                </p>
+                                <p>
+                                    E-Mail: <a href="#contact">Kontaktformular</a><br>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="impressum-item">
+                            <div class="impressum-header">
+                                <h3>Inhaltliche Verantwortung</h3>
+                                <span class="impressum-icon">⌄</span>
+                            </div>
+                            <div class="impressum-content-text">
+                                <p>Mathias Bäumli ist verantwortlich für sämtliche Inhalte dieser Website gemäss Art. 3 Abs. 1 lit. s UWG.</p>
+                            </div>
+                        </div>
+
+                        <div class="impressum-item">
+                            <div class="impressum-header">
+                                <h3>Datenschutz</h3>
+                                <span class="impressum-icon">⌄</span>
+                            </div>
+                            <div class="impressum-content-text">
+                                <p>Diese Website erhebt keine personenbezogenen Daten ausser den im Kontaktformular freiwillig angegebenen Daten. Diese werden ausschließlich zur Kontaktaufnahme verwendet und nicht an Dritte weitergegeben.</p>
+                                <p>Für weitere Informationen zur Datenverarbeitung gemäß DSG (Schweizer Datenschutzgesetz) wenden Sie sich gerne an die oben genannte Kontaktadresse.</p>
+                            </div>
+                        </div>
+
+                        <div class="impressum-item">
+                            <div class="impressum-header">
+                                <h3>Urheberrecht</h3>
+                                <span class="impressum-icon">⌄</span>
+                            </div>
+                            <div class="impressum-content-text">
+                                <p>Alle Inhalte dieser Website sind urheberrechtlich geschützt. Die Vervielfältigung, Bearbeitung oder Verbreitung bedarf der schriftlichen Zustimmung des Autors.</p>
+                            </div>
+                        </div>
+
+                        <div class="impressum-item">
+                            <div class="impressum-header">
+                                <h3>Haftungsausschluss</h3>
+                                <span class="impressum-icon">⌄</span>
+                            </div>
+                            <div class="impressum-content-text">
+                                <p>Trotz sorgfältiger Kontrolle übernehmen wir keine Haftung für die Inhalte externer Links. Für den Inhalt verlinkter Seiten sind ausschließlich deren Betreiber verantwortlich.</p>
+                                <div class="impressum-disclaimer">
+                                    <strong>Stand:</strong> Februar 2025 - Alle Angaben ohne Gewähr. Änderungen vorbehalten.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 6. Footer -->
+<footer>
+    <div class="footer-outer">
+        <div class="footer-copyright">
+            © 2025 Mathias Bäumli –
+            <a href="#impressum">Impressum</a>
+        </div>
+    </div>
+</footer>
+
+<!-- 7. Scripts -->
+<script src="js/custom.js"></script>
+
+<!-- Leaflet Map -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script>
+    const map = L.map('map').setView([47.3769, 8.5417], 13);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap-Mitwirkende'
+    }).addTo(map);
+    L.marker([47.3769, 8.5417]).addTo(map)
+        .bindPopup('Mathias Bäumli<br>Musterstrasse 12')
+        .openPopup();
+</script>
+
+<!-- Theme Toggle -->
+<div id="toggle-container">
+    <span class="toggle-label">Change Mode</span>
+    <input type="checkbox" role="switch" id="theme-toggle" class="lighted" checked>
+</div>
+
+</body>
+</html>

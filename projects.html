@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meine Projekte – Mathias Bäumli</title>
+    <link rel="stylesheet" href="/css/central.css">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+</head>
+<body class="projects-page">
+<!-- Burger Menu Structure (Mobile Only) -->
+<input type="checkbox" id="burger-toggle" class="burger-toggle" />
+<label for="burger-toggle" class="burger-label" aria-label="Menü öffnen">
+    <span></span>
+    <span></span>
+    <span></span>
+</label>
+<div class="mobile-menu">
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#about">Über mich</a></li>
+        <li><a href="index.html#contact">Kontakt</a></li>
+        <li><a href="index.html#links">Links</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="projects.html">Projekte</a></li>
+    </ul>
+</div>
+
+<!-- Desktop Navigation mit animierten Buttons -->
+<header>
+    <nav class="main-nav">
+        <!-- Linke Navigation: Logo und OnePage-Links -->
+        <div class="nav-left">
+            <a href="index.html" class="animated-nav-btn btn-home" id="home-link">
+                <span class="btn-circle" aria-hidden="true">
+                    <span class="btn-icon btn-arrow"></span>
+                </span>
+                <span class="btn-text">Home</span>
+            </a>
+        </div>
+
+        <!-- Rechte Navigation: Separate Seiten (disabled) -->
+        <div class="nav-right desktop-menu">
+            <ul class="nav-menu nav-pages">
+                <li>
+                    <a href="blog.html" class="animated-nav-btn btn-disabled">
+                        <span class="btn-circle" aria-hidden="true">
+                            <span class="btn-icon btn-arrow"></span>
+                        </span>
+                        <span class="btn-text">Blog</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="projects.html" class="animated-nav-btn btn-disabled">
+                        <span class="btn-circle" aria-hidden="true">
+                            <span class="btn-icon btn-arrow"></span>
+                        </span>
+                        <span class="btn-text">Projekte</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+</header>
+
+<!-- Theme Toggle -->
+<div id="toggle-container">
+    <label class="toggle-label" for="theme-toggle">Theme</label>
+</div>
+<input type="checkbox" id="theme-toggle" class="lighted" />
+
+<!-- Main Content -->
+<main class="container">
+    <section class="about-box active">
+        <h1>💡 Projekte</h1>
+        <p>Hier findest du in Zukunft eine Auswahl meiner Webprojekte und Spielereien.</p>
+        <p><em>Wird bald mit GitHub-Daten und Demos erweitert.</em></p>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-outer">
+        <div class="footer-copyright">
+            <p>&copy; 2025 Mathias Bäumli</p>
+        </div>
+    </div>
+</footer>
+
+<!-- JavaScript -->
+<script>
+    // Theme Toggle Functionality
+    const themeToggle = document.getElementById('theme-toggle');
+    const htmlElement = document.documentElement;
+
+    // Check for saved theme or default to dark
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    htmlElement.setAttribute('data-theme', savedTheme);
+    themeToggle.checked = savedTheme === 'light';
+
+    themeToggle.addEventListener('change', () => {
+        const newTheme = themeToggle.checked ? 'light' : 'dark';
+        htmlElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+    });
+
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', (e) => {
+        const burgerToggle = document.getElementById('burger-toggle');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const burgerLabel = document.querySelector('.burger-label');
+
+        if (burgerToggle.checked &&
+            !mobileMenu.contains(e.target) &&
+            !burgerLabel.contains(e.target)) {
+            burgerToggle.checked = false;
+        }
+    });
+
+    // Prevent body scroll when mobile menu is open
+    const burgerToggle = document.getElementById('burger-toggle');
+    burgerToggle.addEventListener('change', () => {
+        if (burgerToggle.checked) {
+            document.body.style.overflow = 'hidden';
+        } else {
+            document.body.style.overflow = '';
+        }
+    });
+
+    // Header Glow Effect on Click
+    document.querySelectorAll('h1, h2, h3').forEach(header => {
+        header.addEventListener('click', () => {
+            header.classList.add('glow');
+            setTimeout(() => {
+                header.classList.remove('glow');
+            }, 700);
+        });
+    });
+</script>
+</body>
+</html>
